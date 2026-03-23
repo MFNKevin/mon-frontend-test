@@ -1,0 +1,6 @@
+{
+  "name": "mon-frontend-facile",
+  "scripts": {
+    "start": "npx serve -l 3000"
+  }
+}
