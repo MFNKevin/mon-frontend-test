@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Application 3 Tiers</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 10%; background-color: #f4f4f9; }
+        .boite { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        button { background-color: #007bff; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+        button:hover { background-color: #0056b3; }
+        #resultat { font-size: 18px; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="boite">
+        <h1>Mon Frontend Connecté 🚀</h1>
+        <p>Clique sur le bouton pour interroger le Backend :</p>
+        
+        <button onclick="appelerLeBackend()">Connecter l'API</button>
+        
+        <div id="resultat">En attente d'une action...</div>
+    </div>
+
+    <script>
+        async function appelerLeBackend() {
+            const divResultat = document.getElementById('resultat');
+            divResultat.innerText = "Chargement en cours...";
+            
+            try {
+                // C'est ici que le Frontend appelle ton Backend !
+                const reponse = await fetch('http://shooter-backend-w3grif-ac8815-51-159-119-17.traefik.me/api/message');
+                const donnees = await reponse.json();
+                
+                if (donnees.success) {
+                    divResultat.style.color = "green";
+                    divResultat.innerText = donnees.message + "\n(Heure : " + donnees.heure_de_la_bd + ")";
+                } else {
+                    divResultat.style.color = "red";
+                    divResultat.innerText = "Erreur : " + donnees.message;
+                }
+            } catch (erreur) {
+                divResultat.style.color = "red";
+                divResultat.innerText = "Erreur réseau. Le backend est-il bien allumé ?";
+                console.error(erreur);
+            }
+        }
+    </script>
+
+</body>
+</html>
